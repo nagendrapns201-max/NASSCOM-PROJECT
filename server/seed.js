@@ -12,16 +12,23 @@ import Booking from './models/Booking.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const loadBackdropImage = (filename, fallbackSvg) => {
+const loadBackdropImage = (filename) => {
   const candidates = [
     path.join('S:\\pic', filename),
     path.join(__dirname, 'uploads', filename)
   ];
   for (const filePath of candidates) {
     if (fs.existsSync(filePath)) {
+      const ext = path.extname(filePath).toLowerCase();
+      const contentType =
+        ext === '.svg'
+          ? 'image/svg+xml'
+          : ext === '.webp'
+          ? 'image/webp'
+          : 'image/jpeg';
       return {
         data: fs.readFileSync(filePath),
-        contentType: 'image/jpeg'
+        contentType
       };
     }
   }
@@ -76,8 +83,7 @@ const seedData = async () => {
         location: 'Tirumala Hills',
         city: 'Tirupati',
         state: 'Andhra Pradesh',
-        description:
-          'One of the most revered pilgrimage centers dedicated to Lord Venkateswara, offering organized Normal and VIP Darshan slots for devotees.',
+        description: 'A sacred pilgrimage center dedicated to Lord Venkateswara.',
         timings: '04:00 AM - 10:00 PM',
         contactPhone: '+91 877 2277777',
         contactEmail: 'helpdesk@tirumala-example.org',
@@ -86,13 +92,72 @@ const seedData = async () => {
         organizer: organizer._id
       },
       {
+        name: 'Sri Lakshmi Venkateswara Swamy Devasthanam',
+        deity: 'Lord Venkateswara',
+        location: 'Devuni Kadapa',
+        city: 'Kadapa',
+        state: 'Andhra Pradesh',
+        description: 'A sacred temple dedicated to Lord Venkateswara.',
+        timings: '05:00 AM - 09:00 PM',
+        image: '/uploads/default-temple.svg',
+        backdropFile: 'lakshmi-venkateswara.jpeg',
+        organizer: organizer._id
+      },
+      {
+        name: 'Sri Govindaraja Swamy Temple',
+        deity: 'Lord Govindaraja Swamy',
+        location: 'Tirupati',
+        city: 'Tirupati',
+        state: 'Andhra Pradesh',
+        description: 'A historic Vaishnavite temple dedicated to Lord Govindaraja Swamy.',
+        timings: '05:00 AM - 09:00 PM',
+        image: '/uploads/default-temple.svg',
+        backdropFile: 'govindaraja.jpeg',
+        organizer: organizer._id
+      },
+      {
+        name: 'Sri Kapileswara Swamy Temple',
+        deity: 'Lord Shiva',
+        location: 'Kapila Theertham',
+        city: 'Tirupati',
+        state: 'Andhra Pradesh',
+        description: 'A sacred Shiva temple located near the foothills of Tirumala.',
+        timings: '05:00 AM - 09:00 PM',
+        image: '/uploads/default-temple.svg',
+        backdropFile: 'kapileswara.jpeg',
+        organizer: organizer._id
+      },
+      {
+        name: 'Sri Prasanna Venkateswara Swamy Temple',
+        deity: 'Lord Venkateswara',
+        location: 'Appalayagunta',
+        city: 'Appalayagunta',
+        state: 'Andhra Pradesh',
+        description: 'A famous temple dedicated to Lord Venkateswara in his blessing posture.',
+        timings: '05:30 AM - 08:30 PM',
+        image: '/uploads/default-temple.svg',
+        backdropFile: 'prasanna-venkateswara.jpeg',
+        organizer: organizer._id
+      },
+      {
+        name: 'Srikalahasti Temple',
+        deity: 'Lord Shiva',
+        location: 'Srikalahasti',
+        city: 'Srikalahasti',
+        state: 'Andhra Pradesh',
+        description: 'A famous Shiva temple representing the element of air.',
+        timings: '05:00 AM - 09:00 PM',
+        image: '/uploads/default-temple.svg',
+        backdropFile: 'default-temple.svg',
+        organizer: organizer._id
+      },
+      {
         name: 'Kashi Vishwanath Temple',
-        deity: 'Lord Shiva (Vishwanath)',
-        location: 'Lahori Tola, Dashashwamedh',
+        deity: 'Lord Shiva',
+        location: 'Vishwanath Gali',
         city: 'Varanasi',
         state: 'Uttar Pradesh',
-        description:
-          'Sacred Jyotirlinga shrine situated on the western bank of the holy Ganga river, featuring Sugam Darshan and Rudrabhishekam services.',
+        description: 'One of the twelve sacred Jyotirlinga temples dedicated to Lord Shiva.',
         timings: '03:00 AM - 11:00 PM',
         contactPhone: '+91 542 2392629',
         contactEmail: 'support@kashi-example.org',
@@ -102,12 +167,11 @@ const seedData = async () => {
       },
       {
         name: 'Meenakshi Amman Temple',
-        deity: 'Goddess Meenakshi & Sundareswarar',
-        location: 'Madurai Main, Vaigai River Bank',
+        deity: 'Goddess Meenakshi and Lord Sundareswarar',
+        location: 'Madurai',
         city: 'Madurai',
         state: 'Tamil Nadu',
-        description:
-          'Historic Dravidian architectural marvel celebrated for towering gopurams, peaceful sanctum darshan, and daily cultural rituals.',
+        description: 'A historic temple famous for its magnificent Dravidian architecture.',
         timings: '05:00 AM - 09:30 PM',
         contactPhone: '+91 452 2344360',
         contactEmail: 'info@meenakshi-example.org',
@@ -117,12 +181,11 @@ const seedData = async () => {
       },
       {
         name: 'Somnath Jyotirlinga Temple',
-        deity: 'Lord Somnath (Shiva)',
+        deity: 'Lord Shiva',
         location: 'Prabhas Patan',
         city: 'Veraval',
         state: 'Gujarat',
-        description:
-          'The eternal first Jyotirlinga shrine overlooking the Arabian Sea, offering serene morning Normal Darshan, VIP Entry, and Aarti passes.',
+        description: 'A sacred Jyotirlinga temple located on the coast of the Arabian Sea.',
         timings: '06:00 AM - 09:30 PM',
         contactPhone: '+91 2876 231212',
         contactEmail: 'desk@somnath-example.org',
@@ -184,8 +247,8 @@ const seedData = async () => {
     tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
     tomorrow.setUTCHours(0, 0, 0, 0);
 
-    const sampleService1 = services[1]; // Tirupati VIP
-    const sampleService2 = services[3]; // Kashi Normal
+    const sampleService1 = services[1];
+    const sampleService2 = services[19];
 
     await Booking.create([
       {
@@ -216,7 +279,7 @@ const seedData = async () => {
       {
         bookingCode: 'DE-KASH1002',
         devotee: devotee._id,
-        temple: temples[1]._id,
+        temple: temples[6]._id,
         darshanService: sampleService2._id,
         darshanCategory: sampleService2.category,
         darshanTitle: sampleService2.title,
@@ -231,7 +294,7 @@ const seedData = async () => {
         status: 'Checked-In',
         qrData: JSON.stringify({
           bookingCode: 'DE-KASH1002',
-          temple: temples[1].name,
+          temple: temples[6].name,
           category: sampleService2.category,
           devoteeName: devotee.name,
           visitDate: tomorrow.toISOString().split('T')[0],
@@ -240,7 +303,7 @@ const seedData = async () => {
       }
     ]);
 
-    console.log('DarshanEase Seed Completed!');
+    console.log('DarshanEase Seed Completed! (9 temples)');
     console.log('Demo Accounts:');
     console.log(`  Admin:     ${admin.email} / password123`);
     console.log(`  Organizer: ${organizer.email} / password123`);
