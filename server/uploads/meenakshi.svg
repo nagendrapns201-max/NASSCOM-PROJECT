@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <rect x="210" y="280" width="380" height="95" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <polygon points="225,280 280,145 335,280" fill="#10b981"/>
+  <polygon points="340,280 400,110 460,280" fill="#f59e0b"/>
+  <polygon points="465,280 520,145 575,280" fill="#10b981"/>
+  <rect x="376" y="315" width="48" height="60" rx="24" fill="#0f172a" stroke="#fde68a" stroke-width="2"/>
+  <rect x="0" y="375" width="800" height="75" fill="#0f172a"/>
+  <text x="400" y="420" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="22" font-weight="bold">Meenakshi Amman Temple</text>
+</svg>

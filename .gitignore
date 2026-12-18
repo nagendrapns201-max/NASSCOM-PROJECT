@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Production build
+client/dist/
+dist/
+
+# Local MongoDB data & temporary uploads
+server/data/
+server/uploads/image-*.jpeg
+server/uploads/image-*.jpg
+server/uploads/image-*.png
+server/uploads/image-*.webp
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
